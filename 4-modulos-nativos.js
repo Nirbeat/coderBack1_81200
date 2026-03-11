@@ -12,6 +12,9 @@
 // COMO EJEMPLO VEAMOS QUE DATA PODEMOS TENER DEL MODULO OS
 
 // const os = require("os");
+// const crypto = require("crypto");
+
+// console.log(crypto.createHash("sha256").update("hola").digest("base64"));
 
 // console.log(os.cpus());
 // console.log(os.hostname());
@@ -21,7 +24,7 @@
 // -------------------------------------------------------------
 // ALGUNOS DE ESTOS MÓDULOS HAN SIDO SUPERADOS O MEJORADOS POR
 // LIBRERÍAS CREADAS POR LA COMUNIDAD, POR EJEMPLO, SUELE SER MEJOR
-// USAR LA LIBRERIA EXPRESS EN LUGAR DE HACER UN SERVIDOR DESDE 
+// USAR LA LIBRERIA EXPRESS EN LUGAR DE HACER UN SERVIDOR DESDE
 // CERO CON HTTP, O USAR BCRYPT PARA EL HASHEADO DE DATOS
 // ESTOS MODULOS LOS ESTAREMOS USANDO TODO EL TIEMPO Y SON LLAMADOS
 // MÓDULOS DE TERCEROS

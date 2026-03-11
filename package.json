@@ -1,15 +1,23 @@
 {
-  "name": "77580",
+  "name": "81200",
   "version": "1.0.0",
-  "description": "proyecto iniciado en la clase 3 de backend en coderhouse",
+  "description": "",
   "main": "1-fundamentos.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node 1-fundamentos.js",
-    "dev": "node 1-fundamentos.js"
+    "dev": "node --watch 1-fundamentos.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nirbeat/coderBack1_81200.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Nirbeat/coderBack1_81200/issues"
+  },
+  "homepage": "https://github.com/Nirbeat/coderBack1_81200#readme"
 }
