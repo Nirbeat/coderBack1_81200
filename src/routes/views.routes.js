@@ -20,4 +20,11 @@ router.get("/products", async (req, res) => {
     });
 });
 
+router.get("/add-product", (req, res) => {
+    res.render("product-form.handlebars", {
+        title: "Agregar producto",
+        style: "/css/main.css"
+    });
+});
+
 export default router;

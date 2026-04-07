@@ -1,5 +1,7 @@
+{{>navbar}}
+
 {{#each products}}
-{{#if this.status}}
+{{#if (isStock this.stock)}}
 <p>{{this.title}}</p>
 <p>{{this.description}}</p>
 <p>{{this.price}}</p>
@@ -7,6 +9,9 @@
 <p>{{this.stock}}</p>
 <p>{{this.status}}</p>
 <p>{{this.code}}</p>
+{{#each this.thumbnails}}
+<img src="{{this}}" alt="">
+{{/each}}
 <hr>
 {{/if}}
 {{/each}}

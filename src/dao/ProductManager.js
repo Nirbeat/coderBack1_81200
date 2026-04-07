@@ -19,6 +19,11 @@ class ProductManager extends GenericManager {
     }
 
     async createProduct(product) {
+        if (product.status == "on") {
+            product.status = true;
+        } else {
+            product.status = false;
+        }
         const products = await this.getProducts();
         if (products.length == 0) product.id = 1
         else product.id = products[products.length - 1].id + 1;

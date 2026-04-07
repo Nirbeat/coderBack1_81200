@@ -10,7 +10,14 @@ const app = express();
 app.use(express.static(__dirname + "/public"));
 
 app.set("view engine", "handlebars");
-app.engine("handlebars", engine());
+app.engine("handlebars", engine(
+    {
+        partialsDir: __dirname + "/views/partials",
+        helpers: {
+            isStock: (stock) => stock > 0
+        }
+    }
+));
 app.set("views", __dirname + "/views");
 
 app.use("/api/products", productsRouter);

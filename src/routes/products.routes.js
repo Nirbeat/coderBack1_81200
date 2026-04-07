@@ -1,5 +1,7 @@
 import { json, Router, urlencoded } from "express";
 import { attachManagerToRequest } from "../middlewares/products.middlewares.js";
+import { uploader } from "../utils.js";
+
 const router = Router();
 
 router.use(attachManagerToRequest);
@@ -24,14 +26,18 @@ router.delete("/:id", async (req, res) => {
 
 router.use(json(), urlencoded({ extended: true }));
 
-router.post("/", async (req, res) => {
-    try {
-        const product = await req.pruductManager.createProduct(req.body);
-        res.status(200).send(product);
-    } catch (error) {
-        next(error)
-    }
-});
+router.post("/",
+    uploader.array("thumbnails"),
+    async (req, res) => {
+        console.log(req.file)
+        try {
+            req.body.thumbnails = [req.file.path];
+            const product = await req.pruductManager.createProduct(req.body);
+            res.status(200).send(product);
+        } catch (error) {
+            next(error)
+        }
+    });
 
 router.put("/:id", async (req, res) => {
     try {
