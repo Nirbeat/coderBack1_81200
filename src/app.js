@@ -1,26 +1,29 @@
+// CREAR APLICACION EXPRESS PARA CHAT DESDE CERO
 import express from "express";
 import { __dirname } from "./utils.js";
+import { Server } from "socket.io";
+import viewsRouter from "./routes/views.router.js";
 import { engine } from "express-handlebars";
-import productsRouter from "./routes/products.routes.js";
-import cartsRouter from "./routes/carts.routes.js";
-import viewsRouter from "./routes/views.routes.js";
-
 const app = express();
 
 app.use(express.static(__dirname + "/public"));
 
-app.set("view engine", "handlebars");
 app.engine("handlebars", engine());
+app.set("view engine", "handlebars");
 app.set("views", __dirname + "/views");
 
-app.use("/api/products", productsRouter);
-app.use("/api/carts", cartsRouter);
 app.use("/", viewsRouter);
 
-app.use((err, req, res, next) => {
-    res.status(500).json({ error: err.message });
+const httpServer = app.listen(3000, () => {
+    console.log("server en puerto 3000");
 });
 
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+const socketServer = new Server(httpServer);
+
+socketServer.on("connection", (clientSocket) => {
+    // console.log("nuevo cliente conectado", clientSocket.id);
+    clientSocket.on("message", (message) => {
+        socketServer.emit("new-message", { message, id: clientSocket.id });
+    })
+    clientSocket.broadcast.emit("new-user-connected", clientSocket.id);
 });
