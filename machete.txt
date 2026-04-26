@@ -1,6 +1,1 @@
-1- MOTORES DE PLANTILLAS (HANDLEBARS)
-    -VISTAS PARCIALES
-    -HELPERS
-2- MULTER
-3- WEBSOCKETS
-    -HACER APLICACION DE CHAT
+mongodb+srv://maximilianomartindev_db_user:<db_password>@backend1.dfm2pp8.mongodb.net/

@@ -4,6 +4,7 @@ import { engine } from "express-handlebars";
 import productsRouter from "./routes/products.routes.js";
 import cartsRouter from "./routes/carts.routes.js";
 import viewsRouter from "./routes/views.routes.js";
+import mongoose from "mongoose";
 
 const app = express();
 
@@ -30,4 +31,7 @@ app.use((err, req, res, next) => {
 
 app.listen(3000, () => {
     console.log("Server running on port 3000");
+    mongoose
+        .connect("mongodb+srv://maximilianomartindev_db_user:LObIOcpHZ5wKJDok@backend1.dfm2pp8.mongodb.net/81200")
+        .then(() => console.log("conectado a db"));
 });

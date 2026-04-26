@@ -1,1 +1,19 @@
-[]
+[
+    {
+        "id": 1,
+        "products": [
+            {
+                "product": {
+                    "title": "Monitor Gamer 24\"",
+                    "description": "Monitor LED Full HD 144Hz",
+                    "price": 25000,
+                    "category": "tecnologia",
+                    "stock": 0,
+                    "status": true,
+                    "code": "tec001",
+                    "thumbnails": []
+                }
+            }
+        ]
+    }
+]
